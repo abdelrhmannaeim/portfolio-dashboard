@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Dashboard</title>
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --main: #099d97;
+        --bg: #0e1326;
+        --bg2: #161d35;
+        --card: rgba(255, 255, 255, 0.05);
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f0f0f0;
+        --muted: #9d9d9d;
+        --danger: #e05555;
+        --success: #2ecc71;
+        --radius: 12px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 240px;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 24px 16px;
+        z-index: 100;
+      }
+      .sidebar .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--main);
+        margin-bottom: 36px;
+        text-align: center;
+      }
+      .sidebar .logo span {
+        color: white;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 4px;
+        transition: all 0.2s;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+        font-family: "Quicksand", sans-serif;
+      }
+      .nav-item:hover {
+        background: var(--card);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: rgba(9, 157, 151, 0.15);
+        color: var(--main);
+      }
+      .nav-item i {
+        width: 18px;
+        text-align: center;
+        font-size: 15px;
+      }
+      .sidebar-bottom {
+        margin-top: auto;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.6;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        display: inline-block;
+        margin-right: 6px;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* Main */
+      .main {
+        margin-left: 240px;
+        padding: 32px;
+        min-height: 100vh;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .topbar h1 {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .topbar p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      /* Stats */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .stat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        text-align: center;
+      }
+      .stat-card .num {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--main);
+      }
+      .stat-card .lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* Cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      .card-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        background: var(--bg2);
+        display: block;
+      }
+      .card-img-placeholder {
+        width: 100%;
+        height: 160px;
+        background: var(--bg2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .card-body {
+        padding: 16px;
+      }
+      .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-transform: capitalize;
+      }
+      .card-link {
+        font-size: 12px;
+        color: var(--main);
+        display: block;
+        margin-bottom: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .card-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: "Quicksand", sans-serif;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-primary {
+        background: var(--main);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #07b5ae;
+      }
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn-outline:hover {
+        background: var(--card);
+      }
+      .btn-danger {
+        background: transparent;
+        border: 1px solid var(--danger);
+        color: var(--danger);
+      }
+      .btn-danger:hover {
+        background: rgba(224, 85, 85, 0.1);
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      /* Form */
+      .form-section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      .form-section h3 {
+        font-size: 16px;
+        color: var(--main);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: var(--text);
+        font-size: 14px;
+        font-family: "Quicksand", sans-serif;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--main);
+      }
+      .form-group input.error {
+        border-color: var(--danger);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .field-error {
+        font-size: 11px;
+        color: var(--danger);
+        margin-top: 4px;
+        display: none;
+      }
+      .field-error.show {
+        display: block;
+      }
+
+      /* Customer card */
+      .customer-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .customer-card img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: white;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+      .customer-card .cust-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .customer-card .cust-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .customer-card .cust-link {
+        font-size: 11px;
+        color: var(--muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* About */
+      .about-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .about-item .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--main);
+        flex-shrink: 0;
+      }
+      .about-item p {
+        flex: 1;
+        font-size: 14px;
+        color: var(--muted);
+        outline: none;
+      }
+      .about-item p:focus {
+        color: var(--text);
+      }
+
+      /* Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+        width: 90%;
+        max-width: 500px;
+      }
+      .modal h3 {
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 20px;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        padding: 14px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        z-index: 9999;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s;
+        pointer-events: none;
+        max-width: 320px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.success {
+        background: var(--main);
+        color: white;
+      }
+      .toast.error {
+        background: var(--danger);
+        color: white;
+      }
+
+      /* Loading overlay */
+      .loading-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9998;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .loading-overlay.open {
+        display: flex;
+      }
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-top-color: var(--main);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-text {
+        color: white;
+        font-size: 14px;
+      }
+
+      /* Save bar */
+      .save-bar {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+        gap: 10px;
+      }
+
+      /* Notice */
+      .notice {
+        background: rgba(9, 157, 151, 0.1);
+        border: 1px solid rgba(9, 157, 151, 0.3);
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 24px;
+        line-height: 1.7;
+      }
+      .notice strong {
+        color: var(--main);
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          display: none;
+        }
+        .main {
+          margin-left: 0;
+          padding: 20px 16px;
+        }
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">N<span>.</span>Dashboard</div>
+      <button class="nav-item active" onclick="showPage('overview', this)">
+        <i class="fa-solid fa-gauge"></i> Overview
+      </button>
+      <button class="nav-item" onclick="showPage('projects', this)">
+        <i class="fa-solid fa-briefcase"></i> Projects
+      </button>
+      <button class="nav-item" onclick="showPage('customers', this)">
+        <i class="fa-solid fa-users"></i> Customers
+      </button>
+      <button class="nav-item" onclick="showPage('services', this)">
+        <i class="fa-solid fa-gear"></i> Services
+      </button>
+      <button class="nav-item" onclick="showPage('contact', this)">
+        <i class="fa-solid fa-address-card"></i> Contact & Hero
+      </button>
+      <button class="nav-item" onclick="showPage('about', this)">
+        <i class="fa-solid fa-user"></i> About
+      </button>
+      <div class="sidebar-bottom">
+        <div style="margin-bottom: 8px">
+          <span class="status-dot"></span
+          ><span id="api-status">Connecting...</span>
+        </div>
+        <div>Changes go to GitHub → Vercel redeploys automatically</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Overview -->
+      <div id="page-overview" class="page active">
+        <div class="topbar">
+          <div>
+            <h1>Overview</h1>
+            <p>Welcome back, Nagy 👋</p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="num" id="ov-projects">—</div>
+            <div class="lbl">Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="ov-customers">—</div>
+            <div class="lbl">Customers</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="ov-services">—</div>
+            <div class="lbl">Services</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="ov-about">—</div>
+            <div class="lbl">Experience Items</div>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>How it works:</strong> Any change you make here goes directly
+          to GitHub via the API. Vercel detects the commit and redeploys your
+          site automatically — usually within 30 seconds. ✅
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div id="page-projects" class="page">
+        <div class="topbar">
+          <div>
+            <h1>Projects</h1>
+            <p>Manage your portfolio items</p>
+          </div>
+          <button class="btn btn-primary" onclick="openProjectModal()">
+            <i class="fa-solid fa-plus"></i> Add Project
+          </button>
+        </div>
+        <div class="cards-grid" id="projects-grid"></div>
+      </div>
+
+      <!-- Customers -->
+      <div id="page-customers" class="page">
+        <div class="topbar">
+          <div>
+            <h1>Customers</h1>
+            <p>Manage client logos</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCustomerModal()">
+            <i class="fa-solid fa-plus"></i> Add Customer
+          </button>
+        </div>
+        <div id="customers-list"></div>
+      </div>
+
+      <!-- Services -->
+      <div id="page-services" class="page">
+        <div class="topbar">
+          <div>
+            <h1>Services</h1>
+            <p>Edit your service descriptions</p>
+          </div>
+        </div>
+        <div id="services-list"></div>
+        <div class="save-bar">
+          <button class="btn btn-primary" onclick="saveServices()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Services
+          </button>
+        </div>
+      </div>
+
+      <!-- Contact & Hero -->
+      <div id="page-contact" class="page">
+        <div class="topbar">
+          <div>
+            <h1>Contact & Hero</h1>
+            <p>Edit contact info and homepage text</p>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>
+            <i class="fa-solid fa-house" style="margin-right: 8px"></i>Hero
+            Section
+          </h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title Line 1</label><input type="text" id="f-title1" />
+            </div>
+            <div class="form-group">
+              <label>Typed Name</label><input type="text" id="f-title2" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subtitle</label><input type="text" id="f-subtitle" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Years Experience</label><input type="text" id="f-years" />
+            </div>
+            <div class="form-group">
+              <label>Words Translated</label><input type="text" id="f-words" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Clients Count</label><input type="text" id="f-clients" />
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>
+            <i class="fa-solid fa-address-card" style="margin-right: 8px"></i
+            >Contact Info
+          </h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label><input type="text" id="f-email" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label><input type="text" id="f-phone" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>WhatsApp Link</label><input type="text" id="f-whatsapp" />
+            </div>
+            <div class="form-group">
+              <label>Address</label><input type="text" id="f-address" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Facebook URL</label><input type="text" id="f-facebook" />
+            </div>
+            <div class="form-group">
+              <label>LinkedIn URL</label><input type="text" id="f-linkedin" />
+            </div>
+          </div>
+        </div>
+        <div class="save-bar">
+          <button class="btn btn-primary" onclick="saveContact()">
+            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div id="page-about" class="page">
+        <div class="topbar">
+          <div>
+            <h1>About</h1>
+            <p>Manage your experience items</p>
+          </div>
+          <button class="btn btn-primary" onclick="addAboutItem()">
+            <i class="fa-solid fa-plus"></i> Add Item
+          </button>
+        </div>
+        <div id="about-list"></div>
+        <div class="save-bar">
+          <button class="btn btn-primary" onclick="saveAbout()">
+            <i class="fa-solid fa-floppy-disk"></i> Save About
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="project-modal">
+      <div class="modal">
+        <h3 id="project-modal-title">Add Project</h3>
+        <div class="form-group">
+          <label>Project Title *</label>
+          <input
+            type="text"
+            id="m-proj-title"
+            placeholder="e.g. Legal Contract Translation"
+          />
+          <div class="field-error" id="err-title">Title is required</div>
+        </div>
+        <div class="form-group">
+          <label>Image Path</label>
+          <input
+            type="text"
+            id="m-proj-img"
+            placeholder="./imgs/yourimage.PNG"
+          />
+        </div>
+        <div class="form-group">
+          <label>Visit Link *</label>
+          <input
+            type="text"
+            id="m-proj-link"
+            placeholder="https://drive.google.com/..."
+          />
+          <div class="field-error" id="err-link">Link is required</div>
+        </div>
+        <div class="form-group">
+          <label>AOS Animation</label>
+          <input
+            type="text"
+            id="m-proj-aos"
+            placeholder="fade-in-down"
+            value="fade-in-down"
+          />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="closeModal('project-modal')">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            id="save-project-btn"
+            onclick="saveProject()"
+          >
+            <i class="fa-solid fa-floppy-disk"></i> Save Project
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal-overlay" id="customer-modal">
+      <div class="modal">
+        <h3 id="customer-modal-title">Add Customer</h3>
+        <div class="form-group">
+          <label>Customer Name *</label>
+          <input
+            type="text"
+            id="m-cust-name"
+            placeholder="e.g. Hamad Medical Corporation"
+          />
+          <div class="field-error" id="err-cust-name">Name is required</div>
+        </div>
+        <div class="form-group">
+          <label>Logo Image Path</label>
+          <input type="text" id="m-cust-img" placeholder="./imgs/logo.jpg" />
+        </div>
+        <div class="form-group">
+          <label>Website Link *</label>
+          <input type="text" id="m-cust-link" placeholder="https://..." />
+          <div class="field-error" id="err-cust-link">Link is required</div>
+        </div>
+        <div class="modal-actions">
+          <button
+            class="btn btn-outline"
+            onclick="closeModal('customer-modal')"
+          >
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            id="save-customer-btn"
+            onclick="saveCustomer()"
+          >
+            <i class="fa-solid fa-floppy-disk"></i> Save Customer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loading-text">Saving to GitHub...</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      let DATA = {};
+      let editProjectIdx = -1;
+      let editCustomerIdx = -1;
+
+      // ══════════════════════════════════════════
+      // API CALLS
+      // ══════════════════════════════════════════
+
+      async function apiGet(url) {
+        const res = await fetch(url);
+        return await res.json();
+      }
+
+      async function apiPost(url, body) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        return await res.json();
+      }
+
+      async function apiPut(url, body) {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        return await res.json();
+      }
+
+      async function apiDelete(url) {
+        const res = await fetch(url, { method: "DELETE" });
+        return await res.json();
+      }
+
+      // ══════════════════════════════════════════
+      // INIT — load all data
+      // ══════════════════════════════════════════
+
+      async function init() {
+        showLoading("Loading data...");
+        try {
+          const res = await apiGet("/api/data");
+          if (!res.success) throw new Error(res.message);
+          DATA = res.data;
+          renderAll();
+          document.getElementById("api-status").textContent = "Connected ✓";
+          document.querySelector(".status-dot").style.background =
+            "var(--success)";
+        } catch (err) {
+          document.getElementById("api-status").textContent = "API Error";
+          document.querySelector(".status-dot").style.background =
+            "var(--danger)";
+          showToast("❌ Failed to load data: " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      function renderAll() {
+        renderOverview();
+        renderProjects();
+        renderCustomers();
+        renderServices();
+        renderContact();
+        renderAbout();
+      }
+
+      // ══════════════════════════════════════════
+      // OVERVIEW
+      // ══════════════════════════════════════════
+
+      function renderOverview() {
+        document.getElementById("ov-projects").textContent =
+          DATA.projects?.length || 0;
+        document.getElementById("ov-customers").textContent =
+          DATA.customers?.length || 0;
+        document.getElementById("ov-services").textContent =
+          DATA.services?.length || 0;
+        document.getElementById("ov-about").textContent =
+          DATA.about?.length || 0;
+      }
+
+      // ══════════════════════════════════════════
+      // PROJECTS
+      // ══════════════════════════════════════════
+
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        if (!DATA.projects?.length) {
+          grid.innerHTML =
+            '<p style="color:var(--muted);font-size:14px">No projects yet. Click "Add Project" to start.</p>';
+          return;
+        }
+        grid.innerHTML = DATA.projects
+          .map(
+            (p, i) => `
+    <div class="card">
+      ${
+        p.image
+          ? `<img class="card-img" src="${p.image}" alt="${p.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+          : ""
+      }
+      <div class="card-img-placeholder" style="${p.image ? "display:none" : ""}">
+        <i class="fa-solid fa-image" style="margin-right:6px"></i> No image
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.title}</div>
+        <a class="card-link" href="${p.link}" target="_blank">${p.link}</a>
+        <div class="card-actions">
+          <button class="btn btn-outline btn-sm" onclick="openProjectModal(${i})">
+            <i class="fa-solid fa-pen"></i> Edit
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProject(${i})">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `
+          )
+          .join("");
+      }
+
+      function openProjectModal(idx = -1) {
+        editProjectIdx = idx;
+        clearErrors(["err-title", "err-link"]);
+        if (idx >= 0) {
+          const p = DATA.projects[idx];
+          document.getElementById("project-modal-title").textContent =
+            "Edit Project";
+          document.getElementById("m-proj-title").value = p.title;
+          document.getElementById("m-proj-img").value = p.image || "";
+          document.getElementById("m-proj-link").value = p.link;
+          document.getElementById("m-proj-aos").value =
+            p.aosEffect || "fade-in-down";
+        } else {
+          document.getElementById("project-modal-title").textContent =
+            "Add Project";
+          document.getElementById("m-proj-title").value = "";
+          document.getElementById("m-proj-img").value = "";
+          document.getElementById("m-proj-link").value = "";
+          document.getElementById("m-proj-aos").value = "fade-in-down";
+        }
+        document.getElementById("project-modal").classList.add("open");
+      }
+
+      async function saveProject() {
+        const title = document.getElementById("m-proj-title").value.trim();
+        const image = document.getElementById("m-proj-img").value.trim();
+        const link = document.getElementById("m-proj-link").value.trim();
+        const aos =
+          document.getElementById("m-proj-aos").value.trim() || "fade-in-down";
+
+        // Validation
+        let valid = true;
+        if (!title) {
+          showError("err-title", "m-proj-title");
+          valid = false;
+        }
+        if (!link) {
+          showError("err-link", "m-proj-link");
+          valid = false;
+        }
+        if (!valid) return;
+
+        const btn = document.getElementById("save-project-btn");
+        btn.disabled = true;
+        closeModal("project-modal");
+        showLoading(
+          editProjectIdx >= 0 ? "Updating project..." : "Adding project..."
+        );
+
+        try {
+          let res;
+          if (editProjectIdx >= 0) {
+            res = await apiPut(`/api/projects/${editProjectIdx}`, {
+              title,
+              image,
+              link,
+              aosEffect: aos
+            });
+          } else {
+            res = await apiPost("/api/projects", {
+              title,
+              image,
+              link,
+              aosEffect: aos
+            });
+          }
+
+          if (!res.success) throw new Error(res.message);
+
+          // Update local data
+          if (editProjectIdx >= 0) {
+            DATA.projects[editProjectIdx] = res.project;
+          } else {
+            DATA.projects.push(res.project);
+          }
+
+          renderProjects();
+          renderOverview();
+          showToast("✅ " + res.message, "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+          btn.disabled = false;
+        }
+      }
+
+      async function deleteProject(i) {
+        if (!confirm(`Delete "${DATA.projects[i].title}"?`)) return;
+        showLoading("Deleting project...");
+        try {
+          const res = await apiDelete(`/api/projects/${i}`);
+          if (!res.success) throw new Error(res.message);
+          DATA.projects.splice(i, 1);
+          renderProjects();
+          renderOverview();
+          showToast("🗑️ Project deleted", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // ══════════════════════════════════════════
+      // CUSTOMERS
+      // ══════════════════════════════════════════
+
+      function renderCustomers() {
+        const list = document.getElementById("customers-list");
+        if (!DATA.customers?.length) {
+          list.innerHTML =
+            '<p style="color:var(--muted);font-size:14px">No customers yet.</p>';
+          return;
+        }
+        list.innerHTML = DATA.customers
+          .map(
+            (c, i) => `
+    <div class="customer-card">
+      <img src="${c.image}" alt="${c.name}" onerror="this.style.display='none'">
+      <div class="cust-info">
+        <div class="cust-name">${c.name}</div>
+        <div class="cust-link">${c.link}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+        <button class="btn btn-outline btn-sm" onclick="openCustomerModal(${i})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCustomer(${i})"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+  `
+          )
+          .join("");
+      }
+
+      function openCustomerModal(idx = -1) {
+        editCustomerIdx = idx;
+        clearErrors(["err-cust-name", "err-cust-link"]);
+        if (idx >= 0) {
+          const c = DATA.customers[idx];
+          document.getElementById("customer-modal-title").textContent =
+            "Edit Customer";
+          document.getElementById("m-cust-name").value = c.name;
+          document.getElementById("m-cust-img").value = c.image || "";
+          document.getElementById("m-cust-link").value = c.link;
+        } else {
+          document.getElementById("customer-modal-title").textContent =
+            "Add Customer";
+          document.getElementById("m-cust-name").value = "";
+          document.getElementById("m-cust-img").value = "";
+          document.getElementById("m-cust-link").value = "";
+        }
+        document.getElementById("customer-modal").classList.add("open");
+      }
+
+      async function saveCustomer() {
+        const name = document.getElementById("m-cust-name").value.trim();
+        const image = document.getElementById("m-cust-img").value.trim();
+        const link = document.getElementById("m-cust-link").value.trim();
+
+        let valid = true;
+        if (!name) {
+          showError("err-cust-name", "m-cust-name");
+          valid = false;
+        }
+        if (!link) {
+          showError("err-cust-link", "m-cust-link");
+          valid = false;
+        }
+        if (!valid) return;
+
+        const btn = document.getElementById("save-customer-btn");
+        btn.disabled = true;
+        closeModal("customer-modal");
+
+        const newCustomers = [...DATA.customers];
+        const obj = { name, image, link };
+        if (editCustomerIdx >= 0) {
+          newCustomers[editCustomerIdx] = obj;
+        } else {
+          newCustomers.push(obj);
+        }
+
+        showLoading("Saving customer...");
+        try {
+          const res = await apiPut("/api/data", {
+            section: "customers",
+            value: newCustomers
+          });
+          if (!res.success) throw new Error(res.message);
+          DATA.customers = newCustomers;
+          renderCustomers();
+          renderOverview();
+          showToast("✅ Customer saved!", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+          btn.disabled = false;
+        }
+      }
+
+      async function deleteCustomer(i) {
+        if (!confirm(`Delete "${DATA.customers[i].name}"?`)) return;
+        const newCustomers = [...DATA.customers];
+        newCustomers.splice(i, 1);
+        showLoading("Deleting customer...");
+        try {
+          const res = await apiPut("/api/data", {
+            section: "customers",
+            value: newCustomers
+          });
+          if (!res.success) throw new Error(res.message);
+          DATA.customers = newCustomers;
+          renderCustomers();
+          renderOverview();
+          showToast("🗑️ Customer deleted", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // ══════════════════════════════════════════
+      // SERVICES
+      // ══════════════════════════════════════════
+
+      function renderServices() {
+        const list = document.getElementById("services-list");
+        list.innerHTML = DATA.services
+          .map(
+            (s, i) => `
+    <div class="form-section">
+      <h3><i class="fa-solid ${s.icon}" style="margin-right:8px"></i>Service ${i + 1}</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" value="${s.title}" onchange="DATA.services[${i}].title = this.value"/>
+        </div>
+        <div class="form-group">
+          <label>Icon (fa-solid fa-...)</label>
+          <input type="text" value="${s.icon}" onchange="DATA.services[${i}].icon = this.value"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea onchange="DATA.services[${i}].description = this.value">${s.description}</textarea>
+      </div>
+    </div>
+  `
+          )
+          .join("");
+      }
+
+      async function saveServices() {
+        showLoading("Saving services...");
+        try {
+          const res = await apiPut("/api/data", {
+            section: "services",
+            value: DATA.services
+          });
+          if (!res.success) throw new Error(res.message);
+          showToast("✅ Services saved!", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // ══════════════════════════════════════════
+      // CONTACT & HERO
+      // ══════════════════════════════════════════
+
+      function renderContact() {
+        document.getElementById("f-title1").value = DATA.hero?.title1 || "";
+        document.getElementById("f-title2").value = DATA.hero?.title2 || "";
+        document.getElementById("f-subtitle").value = DATA.hero?.subtitle || "";
+        document.getElementById("f-years").value =
+          DATA.hero?.stats?.years || "";
+        document.getElementById("f-words").value =
+          DATA.hero?.stats?.words || "";
+        document.getElementById("f-clients").value =
+          DATA.hero?.stats?.clients || "";
+        document.getElementById("f-email").value = DATA.contact?.email || "";
+        document.getElementById("f-phone").value = DATA.contact?.phone || "";
+        document.getElementById("f-whatsapp").value =
+          DATA.contact?.whatsapp || "";
+        document.getElementById("f-address").value =
+          DATA.contact?.address || "";
+        document.getElementById("f-facebook").value =
+          DATA.contact?.facebook || "";
+        document.getElementById("f-linkedin").value =
+          DATA.contact?.linkedin || "";
+      }
+
+      async function saveContact() {
+        const hero = {
+          ...DATA.hero,
+          title1: document.getElementById("f-title1").value,
+          title2: document.getElementById("f-title2").value,
+          subtitle: document.getElementById("f-subtitle").value,
+          stats: {
+            years: document.getElementById("f-years").value,
+            words: document.getElementById("f-words").value,
+            clients: document.getElementById("f-clients").value
+          }
+        };
+        const contact = {
+          email: document.getElementById("f-email").value,
+          phone: document.getElementById("f-phone").value,
+          whatsapp: document.getElementById("f-whatsapp").value,
+          address: document.getElementById("f-address").value,
+          facebook: document.getElementById("f-facebook").value,
+          linkedin: document.getElementById("f-linkedin").value
+        };
+
+        showLoading("Saving contact & hero...");
+        try {
+          const [r1, r2] = await Promise.all([
+            apiPut("/api/data", { section: "hero", value: hero }),
+            apiPut("/api/data", { section: "contact", value: contact })
+          ]);
+          if (!r1.success) throw new Error(r1.message);
+          if (!r2.success) throw new Error(r2.message);
+          DATA.hero = hero;
+          DATA.contact = contact;
+          showToast("✅ Contact & Hero saved!", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // ══════════════════════════════════════════
+      // ABOUT
+      // ══════════════════════════════════════════
+
+      function renderAbout() {
+        const list = document.getElementById("about-list");
+        list.innerHTML = DATA.about
+          .map(
+            (item, i) => `
+    <div class="about-item">
+      <div class="dot"></div>
+      <p contenteditable="true" onblur="DATA.about[${i}] = this.textContent.trim()">${item}</p>
+      <button class="btn btn-danger btn-sm" onclick="deleteAbout(${i})">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  `
+          )
+          .join("");
+      }
+
+      function addAboutItem() {
+        DATA.about.push("Click to edit this experience item");
+        renderAbout();
+        renderOverview();
+        // Focus the new item
+        const items = document.querySelectorAll(".about-item p");
+        if (items.length) items[items.length - 1].focus();
+      }
+
+      function deleteAbout(i) {
+        DATA.about.splice(i, 1);
+        renderAbout();
+        renderOverview();
+      }
+
+      async function saveAbout() {
+        showLoading("Saving about...");
+        try {
+          const res = await apiPut("/api/data", {
+            section: "about",
+            value: DATA.about
+          });
+          if (!res.success) throw new Error(res.message);
+          showToast("✅ About saved!", "success");
+        } catch (err) {
+          showToast("❌ " + err.message, "error", 5000);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // ══════════════════════════════════════════
+      // HELPERS
+      // ══════════════════════════════════════════
+
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        btn.classList.add("active");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function showLoading(text = "Saving...") {
+        document.getElementById("loading-text").textContent = text;
+        document.getElementById("loading").classList.add("open");
+      }
+
+      function hideLoading() {
+        document.getElementById("loading").classList.remove("open");
+      }
+
+      function showToast(msg, type = "success", duration = 3000) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = `toast ${type} show`;
+        setTimeout(() => t.classList.remove("show"), duration);
+      }
+
+      function showError(errId, inputId) {
+        document.getElementById(errId).classList.add("show");
+        document.getElementById(inputId).classList.add("error");
+        document.getElementById(inputId).addEventListener(
+          "input",
+          () => {
+            document.getElementById(errId).classList.remove("show");
+            document.getElementById(inputId).classList.remove("error");
+          },
+          { once: true }
+        );
+      }
+
+      function clearErrors(errIds) {
+        errIds.forEach((id) =>
+          document.getElementById(id).classList.remove("show")
+        );
+      }
+
+      // Close modal on overlay click
+      document.querySelectorAll(".modal-overlay").forEach((m) => {
+        m.addEventListener("click", (e) => {
+          if (e.target === m) m.classList.remove("open");
+        });
+      });
+
+      // Init
+      init();
+    </script>
+  </body>
+</html>

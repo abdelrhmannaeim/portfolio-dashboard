@@ -1,0 +1,174 @@
+{
+  "hero": {
+    "title1": "Translator & Subtitle",
+    "title2": "Abdelrhman Naeim",
+    "subtitle": "Legal, Medical, and Financial Translator",
+    "stats": {
+      "years": "5+",
+      "words": "150k+",
+      "clients": "40+"
+    },
+    "quickFacts": [
+      "EN ⇄ AR professional translation",
+      "Subtitling (SRT/ASS) & timing",
+      "CAT Tools: Trados, MemoQ, Smartcat"
+    ]
+  },
+  "contact": {
+    "email": "nagyelgohary41@gmail.com",
+    "phone": "+20 1023751334",
+    "whatsapp": "https://wa.me/201023751334",
+    "address": "Mansoura, Egypt",
+    "facebook": "https://www.facebook.com/profile.php?id=100084073271315",
+    "linkedin": "https://www.linkedin.com/in/nagy-elgohary-833709214"
+  },
+  "about": [
+    "Translator and Project Manager at AKS Capital Certified Translation CO",
+    "Freelancer Legal Translator with Wordcraft Solutions Ltd",
+    "Freelance Translator with Langpros Translation and Interpreting Services in UAE",
+    "Freelance Translator & Subtitler & DTP with Elite TransLingo (in America)",
+    "Freelance Medical Translator (Translation medical reports- Hamad Medical Corporation And sidra medicine)",
+    "Freelance Translator with Plus Point for Legal Translation",
+    "Freelance Legal Translator & Subtitler with Taqaroub for University services (Egypt & Jordan)",
+    "Freelance Translator with writeliff for localization & technology solutions",
+    "Translator at AGATO Translation - Abu Ghazaleh certified translation Amman Jordan"
+  ],
+  "services": [
+    {
+      "icon": "fa-scale-balanced",
+      "title": "Legal Translator",
+      "description": "I have a deep experience in legal translation (e.g., Contracts, Agreements, Certificates, Birth certificates, marriage contracts, university certificates and other official documents)"
+    },
+    {
+      "icon": "fa-microscope",
+      "title": "Medical Translator",
+      "description": "I Provide accurate and reliable medical translation services, specializing in pharmaceuticals, clinical trials, and healthcare policies. I worked with many Hospitals as a freelancer medical Translator (e.g., Hamad General Hospital, Sidra Hospital, Fujairah Hospital, Bangkok Hospital)"
+    },
+    {
+      "icon": "fa-coins",
+      "title": "Financial Translator",
+      "description": "I Provide accurate and confidential financial translation services, specializing in annual reports, financial statements, and investment documents. worked with many banks and financial institutions as a freelancer Financial Translator such as Qatar National Bank, bank Sohar, Saad Exchange, National."
+    }
+  ],
+  "projects": [
+    {
+      "title": "zoomlion international company",
+      "image": "./imgs/Capture.PNG",
+      "link": "https://drive.google.com/drive/folders/1gf39z2nb6QWpv8lFa8ipzSZhS99Pp990?usp=sharing",
+      "aosEffect": "fade-in-down",
+      "aosDelay": "100"
+    },
+    {
+      "title": "army-certificates",
+      "image": "./imgs/Capture333.PNG",
+      "link": "https://drive.google.com/file/d/1RzWFOQkuPZXWstmyCWUeZEoprRXU2-x_/view",
+      "aosEffect": "fade-in-down",
+      "aosDelay": "300"
+    },
+    {
+      "title": "criminal record egypt",
+      "image": "./imgs/images.jpeg",
+      "link": "https://drive.google.com/file/d/1aNElu-Fl8ppeq656GpKpuAcpWXdpUy0P/view",
+      "aosEffect": "fade-in-down",
+      "aosDelay": "400"
+    },
+    {
+      "title": "Marriage and birth certificate",
+      "image": "./imgs/Capture444.PNG",
+      "link": "https://drive.google.com/file/d/1uNk7Mvwc43rZONg3ezbvJVi01JwI8lmk/view",
+      "aosEffect": "zoom-in",
+      "aosDelay": "100"
+    },
+    {
+      "title": "Medical Report",
+      "image": "./imgs/medical_report.png",
+      "link": "https://drive.google.com/drive/folders/1rpnYUEbOhp2jCZlz62us5vL82KQ4Hzav",
+      "aosEffect": "zoom-in",
+      "aosDelay": "200"
+    },
+    {
+      "title": "Medical report",
+      "image": "./imgs/Capture555.PNG",
+      "link": "https://drive.google.com/file/d/11Ywn0O_83DBmxCmEPl21j3ElQlqUvLTl/view",
+      "aosEffect": "zoom-in",
+      "aosDelay": "300"
+    },
+    {
+      "title": "Financial report",
+      "image": "./imgs/Capture666.PNG",
+      "link": "https://drive.google.com/file/d/1VV7qkKSwwyOMDK041GbzcTmBqrQthG_7/view",
+      "aosEffect": "zoom-in",
+      "aosDelay": "400"
+    },
+    {
+      "title": "hindu marriage certificate",
+      "image": "./imgs/Capture777.PNG",
+      "link": "https://drive.google.com/file/d/1v1hDGtYWmkJl4w8AVbG4dY53fAL6M3L4/view",
+      "aosEffect": "fade-in-up",
+      "aosDelay": "100"
+    },
+    {
+      "title": "sidra medicine",
+      "image": "./imgs/Capture888.PNG",
+      "link": "https://drive.google.com/file/d/1v1hDGtYWmkJl4w8AVbG4dY53fAL6M3L4/view",
+      "aosEffect": "fade-in-up",
+      "aosDelay": "200"
+    },
+    {
+      "title": "Engineering sample 1",
+      "image": "./imgs/Engineering sample.jpg",
+      "link": "https://drive.google.com/file/d/1v1hDGtYWmkJl4w8AVbG4dY53fAL6M3L4/view",
+      "aosEffect": "fade-in-up",
+      "aosDelay": "300"
+    },
+    {
+      "title": "Engineering sample 2",
+      "image": "./imgs/Engineering sample2.jpg",
+      "link": "https://drive.google.com/file/d/1v1hDGtYWmkJl4w8AVbG4dY53fAL6M3L4/view",
+      "aosEffect": "fade-in-up",
+      "aosDelay": "400"
+    }
+  ],
+  "customers": [
+    {
+      "name": "Hamad Medical Corporation",
+      "image": "./imgs/hamad.jpg",
+      "link": "https://www.hamad.qa/EN/Pages/default.aspx"
+    },
+    {
+      "name": "Johns Hopkins Aramco Healthcare",
+      "image": "./imgs/johns.jpg",
+      "link": "https://www.jhah.com/ar"
+    },
+    {
+      "name": "Sohar International",
+      "image": "./imgs/sohar.jpg",
+      "link": "https://www.soharinternational.com/ar-om"
+    },
+    {
+      "name": "Sidra Medicine",
+      "image": "./imgs/sidra.jpg",
+      "link": "https://www.sidra.org/ar"
+    },
+    {
+      "name": "Bank Muscat",
+      "image": "./imgs/muscat.jpg",
+      "link": "https://www.bankmuscat.com/ar/Pages/default.aspx"
+    },
+    {
+      "name": "QNB Alahli",
+      "image": "./imgs/qnb.png",
+      "link": "https://www.qnbalahli.com/sites/qnb/qnbegypt/page/en/en-home.html"
+    },
+    {
+      "name": "Saad Exchange",
+      "image": "./imgs/saadexchange.jpg",
+      "link": "https://saadexchange.ae/"
+    },
+    {
+      "name": "Bangkok Hospital",
+      "image": "./imgs/bangkok hospital .jpg",
+      "link": "https://www.bangkokhospital.com/en/"
+    }
+  ]
+}
