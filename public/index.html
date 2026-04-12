@@ -332,12 +332,14 @@
     <script src="js/main.js"></script>
 
     <!-- ============================================================
-         DATA LOADER — reads data.json and populates the page
+         DATA LOADER — reads from /api/data
          ============================================================ -->
     <script>
-      fetch("./data.json")
+      fetch("/api/data")
         .then((res) => res.json())
-        .then((data) => {
+        .then((res) => {
+          const data = res.data;
+
           /* ---------- HERO ---------- */
           document.getElementById("hero-title1").textContent = data.hero.title1;
           document.getElementById("hero-subtitle").textContent =
@@ -363,7 +365,7 @@
           document.getElementById("hero-email").href =
             "mailto:" + data.contact.email;
 
-          /* ---------- TYPING ANIMATION (uses data.hero.title2) ---------- */
+          /* ---------- TYPING ANIMATION ---------- */
           const el = document.getElementById("hero-typed");
           const text = data.hero.title2;
           let i = 0,
@@ -480,7 +482,7 @@
           /* Re-init AOS after dynamic content */
           if (window.AOS) AOS.refresh();
         })
-        .catch((err) => console.error("Failed to load data.json:", err));
+        .catch((err) => console.error("Failed to load data:", err));
     </script>
   </body>
 </html>
