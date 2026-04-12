@@ -127,6 +127,13 @@
       "link": "https://drive.google.com/file/d/1v1hDGtYWmkJl4w8AVbG4dY53fAL6M3L4/view",
       "aosEffect": "fade-in-up",
       "aosDelay": "400"
+    },
+    {
+      "title": "Test",
+      "image": "./imgs/Capture444.PNG",
+      "link": "https://google.com",
+      "aosEffect": "fade-in-down",
+      "aosDelay": "100"
     }
   ],
   "customers": [
